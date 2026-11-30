@@ -106,6 +106,9 @@ sister_brands:
 prompts_may_name_competitors: true   # §8.3.3b scoping answer; false removes
                                      # every competitor-named prompt
 
+permitted_write_routes: [api, import_file]   # §8.3.3b scoping answer; without
+                                             # api, §14.16 replaces the write
+
 existing_taxonomy:
   source: supplied_csv
   provided_on: 2026-04-20

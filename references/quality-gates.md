@@ -505,11 +505,22 @@ gate 14 alongside gate 7 (it is the mapping gate 7 relies on) and gate
     "a UK…"); no doubled noun where a product name already ends in the
     template's noun; no stray article or preposition left by
     substituting a product name that carries one ("for of X", "best the
-    X"); no parenthetical from a product name inside the question. Run
-    it before any write wave (§12) — on platforms where prompt text is
-    immutable after creation, a miss here is not an edit but a
-    retire-and-recreate, and the retired prompts stay in the project
-    (the companion says what that costs). Failure shape without this
+    X"); no parenthetical from a product name inside the question.
+    **A foreign-language term is tested for usage, not for language.**
+    An English term in a non-English prompt passes when the market's
+    own buyers and providers use it — evidence: the brand's local
+    pages, two or three local competitors' pages, the local trade
+    press. It fails when it is an internal or site-taxonomy label
+    nobody would type. Record the decision and its evidence per term
+    in the strategy sign-off (§9.8), so later reviewers do not
+    re-litigate it. Invented example: in a German set for HR software,
+    "Recruiting" passes (local vendors and trade press use it), while
+    the brand's menu label "People Ops Suite" fails and becomes the
+    German category term. Run the validator before any write wave
+    (§12) — on platforms where prompt text is immutable after
+    creation, a miss here is not an edit but a retire-and-recreate,
+    and the retired prompts stay in the project (the companion says
+    what that costs). Failure shape without this
     gate: one language has a validator, the other has none, and the
     unchecked language's broken prompts go live.
 

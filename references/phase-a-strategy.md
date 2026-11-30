@@ -1327,6 +1327,8 @@ For multilingual prompt sets:
 - **Use native phrasing.** Don't transliterate English prompt patterns
   into other languages. You are authoring an original set in each
   language; have the prompts sound natural in the target language.
+  Native phrasing keeps the English terms local buyers use themselves;
+  gate 15 (§15) holds the usage test for each such term.
 - **Run the cross-market divergence check before reusing an allocation.**
   Translating the prompts is a language decision; reusing the
   *allocation* is a demand decision, and it needs one demand-side

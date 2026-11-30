@@ -2,7 +2,7 @@
 
 Part of the **ai-visibility-tracking-strategy-builder** skill (CC BY 4.0 — Eoghan Henn and contributors). Section numbers are global across the skill family — the section map in `SKILL.md` says where each § lives; platform companions extend some sections with their own "Peec implementation" / "Sistrix implementation" parts.
 
-**Load trigger:** Read when Phase B is triggered, offered, or being timed. Two exceptions fire outside Phase B: run the §14.5 proactive timing check-in at each loop close, whether or not Phase B is underway; and read §14.16 before the Write phase on any platform that has no write API (the configuration deliverable replaces the write step there).
+**Load trigger:** Read when Phase B is triggered, offered, or being timed. Two exceptions fire outside Phase B: run the §14.5 proactive timing check-in at each loop close, whether or not Phase B is underway; and read §14.16 before the Write phase on any platform that has no write API, or whose write API the client may not use (the configuration deliverable replaces the write step there).
 
 **Contents:**
 
@@ -21,7 +21,7 @@ Part of the **ai-visibility-tracking-strategy-builder** skill (CC BY 4.0 — Eog
 - 14.13 Closing-slide — strategy commitments, not tool dependence
 - 14.14 Single-firm focus-area bias disclosure
 - 14.15 Phase B data-to-deck handoff format (for subagent delegation)
-- 14.16 Configuration deliverable for platforms without a write API
+- 14.16 Configuration deliverable for platforms without a write API, or none the client may use
 
 **Platform companion pointer:** the rules in this file are platform-agnostic. Before enumerating data surfaces (§14.6), computing a combined-brand figure (§14.2, §14.3), or writing provenance lines in a handoff (§14.15), read §14 in the platform companion — it maps the generic surface names used here (brand report, domain/URL citation report, per-engine breakdown, chat-level reading, the platform's own recommendations) to the platform's actual reports, tools and filters.
 
@@ -934,12 +934,16 @@ rules — these belong to whatever presentation tooling the subagent
 runs, and are subagent concerns, not parent-agent concerns. The parent agent's
 job is the translation; the subagent's job is the render.
 
-### 14.16 Configuration deliverable for platforms without a write API
+### 14.16 Configuration deliverable for platforms without a write API, or none the client may use
 
 Not every tracking platform can be written to by the agent. Where
-the platform has no write API (or the engagement has no API access),
-the Write step (§12) is replaced by a configuration deliverable that
-a human loads into the platform — by bulk import or by manual entry.
+the platform has no write API, or the client does not permit the
+agent's write route (the write-route answer of §8.3.3b), the Write
+step (§12) is replaced by a configuration deliverable that a human
+loads into the platform — by bulk import or by manual entry. The
+trigger is the permitted route, not the platform's capability: a
+plan that assumes the agent's preferred channel stalls at handover
+when the client's policy forbids that channel.
 Structure the output in whatever format the tool needs — JSON for
 API push, CSV for bulk import, or a human-readable document for
 manual entry. Read the platform companion for the platform's import

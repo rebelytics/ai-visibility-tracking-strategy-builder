@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/ai-visibility-tracking-strategy-builder
-  version: "1.9.1"
+  version: "1.10.0"
 ---
 
 # AI Visibility Tracking Strategy Builder
@@ -44,8 +44,9 @@ by inspecting the project's current state, not by asking.
 
 - **Mandatory:** the configured tracking project itself — brand roster,
   grouping structure, tags and prompts, written directly through the
-  platform's API where one exists (see §14.16 for platforms that only
-  take an import file). Written as Phase A loops produce them.
+  platform's API where one exists and the client permits it (see §14.16
+  where the platform only takes an import file, or the client may not
+  use its API). Written as Phase A loops produce them.
 - **Optional (Phase B, terminal):** a stakeholder-facing presentation of
   the strategy and its findings. The agent should proactively offer this
   after the first full Phase A loop completes (see §14.5), rather than
@@ -484,14 +485,15 @@ in §13.
 
 ### 4.11 Sign-off is the audit trail; verification is the closure
 
-Where the platform has a write API, the skill writes directly to the
-project rather than producing an intermediate operations list. The
+Where the platform has a write API the client permits, the skill writes
+directly to the project rather than producing an intermediate operations
+list. The
 strategy sign-off artefact — produced before writes begin — is the audit
 trail. User sign-off happens before writes begin; verification happens
 after, by re-reading the platform state and reconciling it against the
-plan (§12). Where the platform only takes an import file, the validated
-file is the write and the post-import re-read is the verification
-(§14.16).
+plan (§12). Where the platform only takes an import file, or the client
+may not use its write API, the validated file is the write and the
+post-import re-read is the verification (§14.16).
 
 ### 4.12 Fresh prompts need time
 
@@ -690,7 +692,7 @@ failure shape as skipping an intake ring (§3.8).
 | `references/allocate.py` | §9.1.2 | Run (do not re-derive) whenever the damped revenue-share method leads the allocation |
 | `references/pattern-library.md` | §11 | Skim its contents list during every Strategy and every Analyse step; read any pattern whose symptom matches |
 | `references/write-and-analyse-principles.md` | §12–§13 (principles, incl. §12.7 measurement windows and run frequency, §13.5 per-answer share) | Before the first Write of a loop and at the start of every Analyse step, and before quoting any visibility figure or making any run-frequency decision — then load the companion's §12/§13 for the platform mechanics |
-| `references/phase-b-deliverable.md` | §14 (incl. §14.16 configuration deliverable) | When Phase B is triggered or offered — plus the §14.5 timing check-in at every loop close; §14.16 whenever the platform takes an import file rather than API writes |
+| `references/phase-b-deliverable.md` | §14 (incl. §14.16 configuration deliverable) | When Phase B is triggered or offered — plus the §14.5 timing check-in at every loop close; §14.16 whenever the platform takes an import file rather than API writes, or the client may not use the platform's write API |
 | `references/quality-gates.md` | §15 (incl. §15.4 merged-set validation gates) | At every phase transition; the relevant gate must pass before Write, Analyse, or Phase B begins, and §15.4 before any prompt set is written or delivered |
 
 Then the companion's section map for the platform parts of §7–§15.
@@ -704,7 +706,8 @@ Then the companion's section map for the platform parts of §7–§15.
 **The configured tracking project itself.** Brand roster, containers,
 tags and prompts are live on the platform as the result of the Phase A
 Write sub-phase — written through the API, or delivered as the validated
-import files of §14.16 where that is the platform's contract. No
+import files of §14.16 where that is the platform's contract or the
+only write route the client permits. No
 intermediate operations list or execution log — the write is the
 execution, and verification (§12.5) is the closure.
 

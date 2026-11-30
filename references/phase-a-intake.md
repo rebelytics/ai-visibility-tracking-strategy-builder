@@ -701,6 +701,16 @@ intake / brand-context skill / conversation context):
   its competitor-named prompts once the stakeholder sees them in the
   first report, restarting the measurement window for the cohort.
 
+- Write route — which routes may write to the tracking platform: the
+  platform's API or MCP through the agent, a bulk import file loaded
+  by the client, or manual entry in the UI? Ask even when the API is
+  connected: a client's policy can forbid an agent writing to its
+  accounts. Record the answer in the intake state
+  (`permitted_write_routes`, §7.2). Without the API route, the Write
+  step becomes the configuration deliverable of §14.16, and
+  verification needs a read-back the client can run (the companion
+  says which).
+
 Each AskUserQuestion question should carry an explicit "Override this
 if…" slot per §4.5, so the user can divert from the recommended default
 without being trapped in a multiple-choice menu.
