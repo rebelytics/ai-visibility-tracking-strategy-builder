@@ -187,6 +187,18 @@ environment.
 
 #### The tracking platform's own API / MCP
 
+**A connection is not a permission to read.** Before the first platform
+read, settle which read routes the client permits: the platform's API
+or MCP through the agent, or exports the client runs in the platform's
+UI and supplies. Ask it then, as one question, unless the user's
+request, a brand-context skill or the persisted intake state already
+answers it, and record it (`permitted_read_routes`, §7.2). Where the
+agent may not read, Ring 1 is populated from the client's exports: the
+companion's §8.1 part says which export replaces which read, and a
+field no export carries becomes a gap ask as below. The failure shape:
+the agent reads an account the client's policy closes to it because the
+connector happened to be there.
+
 Before asking the user for any information, the agent must attempt to
 derive it from the platform itself. Read whatever current project state
 the platform exposes: the project or profile to operate on, the brand
@@ -701,15 +713,20 @@ intake / brand-context skill / conversation context):
   its competitor-named prompts once the stakeholder sees them in the
   first report, restarting the measurement window for the cohort.
 
-- Write route — which routes may write to the tracking platform: the
-  platform's API or MCP through the agent, a bulk import file loaded
-  by the client, or manual entry in the UI? Ask even when the API is
-  connected: a client's policy can forbid an agent writing to its
-  accounts. Record the answer in the intake state
-  (`permitted_write_routes`, §7.2). Without the API route, the Write
-  step becomes the configuration deliverable of §14.16, and
-  verification needs a read-back the client can run (the companion
-  says which).
+- Read and write routes — which routes may read from and write to the
+  tracking platform: the platform's API or MCP through the agent, UI
+  exports and a bulk import file the client handles, or manual entry
+  in the UI? Ask even when the API is connected: a client's policy can
+  forbid an agent reading or writing its accounts. The read half is
+  already on record from Ring 1 (§8.1); confirm it here rather than
+  re-ask. Record the answers in the intake state
+  (`permitted_read_routes`, `permitted_write_routes`, §7.2). Without
+  the API write route, the Write step becomes the configuration
+  deliverable of §14.16, and verification needs a read-back the client
+  can run (the companion says which). Without the API read route,
+  every later platform read — the loop refresh, verification (§12.5),
+  Analyse (§13) — waits on a client export; say so here, because it
+  sets the loop pace.
 
 Each AskUserQuestion question should carry an explicit "Override this
 if…" slot per §4.5, so the user can divert from the recommended default

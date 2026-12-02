@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/ai-visibility-tracking-strategy-builder
-  version: "1.10.0"
+  version: "1.11.0"
 ---
 
 # AI Visibility Tracking Strategy Builder

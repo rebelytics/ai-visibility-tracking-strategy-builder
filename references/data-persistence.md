@@ -106,6 +106,8 @@ sister_brands:
 prompts_may_name_competitors: true   # §8.3.3b scoping answer; false removes
                                      # every competitor-named prompt
 
+permitted_read_routes: [api]                 # §8.1 / §8.3.3b answer; without
+                                             # api, Ring 1 reads come from exports
 permitted_write_routes: [api, import_file]   # §8.3.3b scoping answer; without
                                              # api, §14.16 replaces the write
 
