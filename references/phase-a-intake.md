@@ -195,7 +195,11 @@ request, a brand-context skill or the persisted intake state already
 answers it, and record it (`permitted_read_routes`, §7.2). Where the
 agent may not read, Ring 1 is populated from the client's exports: the
 companion's §8.1 part says which export replaces which read, and a
-field no export carries becomes a gap ask as below. The failure shape:
+field no export carries becomes a gap ask as below. A companion without
+such a part (none on a platform with no companion) leaves the mapping
+to this run: ask for the prompt inventory, roster and result exports by
+name, record which field each one feeds, and never fall back to the
+connector because no export mapping is written down. The failure shape:
 the agent reads an account the client's policy closes to it because the
 connector happened to be there.
 
