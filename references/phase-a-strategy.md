@@ -904,6 +904,19 @@ prompt text?** Three values, set at prompt creation:
   valuable signal — whether the brand appears when nobody asked about
   it.
 
+**A platform named as the medium of the question is not another brand.**
+A platform, assistant, search engine or tool that the prompt names as
+the thing the user works in or asks about using ("how do I export
+invoices from my accounting app", "which spreadsheet formulas track
+inventory") is not "another brand" for this split unless it is on the
+competitor roster. Such a prompt takes the cohort it would take without
+that name. Where the user wants these prompts reportable as a group,
+carry a tag (for example `signal:names-tool`) rather than moving them
+into the other-brand cohort. The failure shape: a set about working in
+a set of tools lands most of its prompts in the other-brand cohort, and
+the discovery line loses the prompts it was built for. A classifier,
+human or automatic, that keys on proper nouns needs this rule stated.
+
 Few tools have a native branded/non-branded concept; the user-defined
 tag is the standard, and the platform companion §9.7 fixes the three tag
 strings and the report filters that consume them.
@@ -949,7 +962,15 @@ tracked-brand cohort, head-to-head comparisons stay under the §9.1.4 cap.
 
 Exactly one brand-mention tag must be applied at creation time (a prompt
 with no brand-mention tag is a configuration bug — it can't be filtered
-into any cohort). Tags are the cleanest split because they survive
+into any cohort).
+
+**Where markets share prompt texts, check across
+locales that identical texts carry the same cohort and intent fields**:
+group the set by prompt text and flag every text whose markets disagree.
+A market comparison on identical prompts otherwise splits its filters
+silently, the more so where a platform classifies the fields itself.
+
+Tags are the cleanest split because they survive
 container restructuring (§9.5), they cross container boundaries (a
 branded prompt can live under any container), and they flow through the
 tool's report filters natively. Document the tag identifiers in the
@@ -1223,8 +1244,23 @@ For each flagged term, one of two decisions, recorded:
 **The check is the cited sources of the first run, not the mention rate.**
 After the set's first complete run, read the cited domains for the flagged
 prompts (the sources/citations view, §13.10.1). Sources from the wrong
-industry mean the prompt drifted, whatever the mention rate says. This costs
-one read per new prompt set and catches a class of defect nothing else in the
+industry mean the prompt drifted, whatever the mention rate says — but
+only after three checks:
+
+1. **Restrict to sources placed in the answer** — an inline citation
+   position, or engines that cite inline. Engines also attach sources
+   they did not use, and those carry no wording signal.
+2. **Check whether the suspect URL recurs across unrelated prompts.** A
+   document attached to answers on many unrelated topics is engine or
+   capture noise, not drift in any one prompt.
+3. **Confirm against the answer text or the fan-out.** An answer and
+   fan-out that are on topic clear the prompt, whatever its sources list
+   holds.
+
+The failure shape: one off-topic document attached to dozens of on-topic
+answers reads as drift on each of them, and sound prompts get reworded.
+
+This costs one read per new prompt set and catches a class of defect nothing else in the
 pipeline sees — the general principle being that **the cited sources of a
 prompt are a wording test the mention rate cannot perform**. Run it once per
 new prompt set, and add the result to the §13 findings so the term is not

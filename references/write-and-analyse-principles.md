@@ -466,7 +466,10 @@ already does provided the filter is actually applied (§13.3).
 A tracker measures two independent things — whether the brand is named, and
 what the engines cite — and a prompt that scores zero on the first can be
 fully informative on the second. The deliverable from this band is the ranked
-list of cited third-party domains per audience, not a metric.
+list of cited third-party domains per audience, not a metric. Rank it after
+the §9.9 source checks: sources placed in the answer only, and no URL that
+recurs across unrelated prompts, since a document an engine attaches to
+answers on every topic would top every audience's list.
 
 Two hand-off consequences: the output goes to a consumer **outside** the
 tracking tool, so it does not belong in the strategy-proposals buckets of

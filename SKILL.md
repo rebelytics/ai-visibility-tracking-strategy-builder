@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/ai-visibility-tracking-strategy-builder
-  version: "1.12.0"
+  version: "1.13.0"
 ---
 
 # AI Visibility Tracking Strategy Builder
@@ -477,7 +477,9 @@ binary loses is the *main* case:
 
 Tag on **who is named in the prompt text**. Whether the named brand
 competes or supplies does not change the tag: the same company is often
-both, and only "who is named" has a stable answer. Leaving the middle case
+both, and only "who is named" has a stable answer. A platform or tool
+named as the medium of the question is not "another brand" unless it is
+on the competitor roster (§9.7). Leaving the middle case
 undefined guarantees inconsistent labelling — handed a two-value scheme,
 parallel authors tag the identical construction both ways, each
 defensibly. §9.7 carries the decision and the reporting arithmetic lives
