@@ -107,7 +107,9 @@ practice into a visible artefact the user can inspect and challenge.
 - [ ] Brand-mention taxonomy was chosen against the intermediary test
       (§4.10) — where a large share of the brand's value comes from
       entities it does not own, `other-brand` is tracked as its own
-      cohort rather than folded into `non-branded`
+      cohort rather than folded into `non-branded`; where its named
+      entities fall into disjoint classes (suppliers vs rival
+      retailers), every prompt in it carries the class sub-tag (§9.7)
 - [ ] **Multi-market only:** no market's allocation was inherited from
       a sibling market on structural grounds. The cross-market
       divergence check (§9.2) was run on one demand source classified

@@ -897,9 +897,9 @@ prompt text?** Three values, set at prompt creation:
   discovers it.
 - **Another brand named, tracked brand not.** A commercial competitor,
   or an assortment brand — a manufacturer or supplier whose products the
-  brand stocks or represents (§4.6 / §9.3). Whether that brand competes
-  or supplies does not change the tag — the same company is frequently
-  both, and "who is named" is the only question with a stable answer.
+  brand stocks or represents (§4.6 / §9.3). Where the same company is
+  frequently both, whether it competes or supplies does not change the
+  tag, because "who is named" is the only question with a stable answer.
 - **No brand named.** Generic category queries. The hardest and most
   valuable signal — whether the brand appears when nobody asked about
   it.
@@ -945,6 +945,21 @@ container they are actually about rather than concentrating them in a
 brand container (§9.5). For an intermediary this line is frequently the
 most actionable of the three, because it measures whether the brand gets
 surfaced as a place to buy brands it actually stocks.
+
+**Split the middle cohort where its classes are disjoint.** Keep the three
+cohorts. Where the named entities fall into classes that never overlap —
+suppliers (makers, distributors, publishers) on one side, rival retailers
+on the other — carry a sub-tag beside the cohort tag, `other-brand:supplier` or
+`other-brand:rival`, and report the two as separate rows under the
+other-brand line. The two answer different questions: a supplier-named
+prompt tests whether the brand is surfaced as a place to buy, and a
+rival-named prompt is a head-to-head. For example, a garden-tools retailer
+tags "best price on a cordless hedge trimmer from [tool maker]" as
+supplier and "is [rival hardware chain] cheaper for lawnmowers" as rival.
+The "tag on who is named" rule without a sub-tag stays for entities that
+genuinely are both, such as a maker that also sells direct. Decide the
+split at Strategy time and record it in the sign-off (§9.8); the platform
+companion §9.7 says where the sub-tag goes.
 
 **Placement.** Keep tracked-brand prompts concentrated in one container
 (usually Brand & Competitive) rather than scattering them, so the easy
@@ -1416,7 +1431,7 @@ be read before any of them is executed.
 | **Keep with retagging** | Good prompt but needs updated tags or container | Retag / reassign container (check whether the tool's tag update is a full replacement or a merge — companion §10) |
 | **Keep as gap-to-close** | Legitimate commercial prompt, currently 0% visibility, strategy flags as a performance gap to hunt | Retag with `signal:gap-to-close`; feed into content strategy recommendations |
 | **Keep as diagnostic** | Zero visibility expected (structural gap, regulatory barrier, low-priority category), but worth measuring for trend | Retag with `signal:diagnostic`; filter out of headline reports |
-| **Reframe** | Right intent, wrong phrasing (wrong language, wrong product framing). Where the tool treats prompt text as immutable, this is a paired delete + create and loses historical data. | Edit text where the tool allows it; paired delete + create where text is immutable. Only reframe when the improved framing is worth the data loss. |
+| **Reframe** | Right intent, wrong phrasing (wrong language, wrong product framing). Where the tool treats prompt text as immutable, this is a paired delete + create and loses historical data. | Edit text where the tool allows it; paired delete + create where text is immutable. Only reframe when the improved framing is worth the data loss. A reframe deferred until evidence arrives waits on a threshold written to §13.16's irreversible-write rule. |
 | **Remove** | Educational (produces Wikipedia, not provider mentions), duplicative, or zero-signal without diagnostic value | Delete |
 
 The **gap-to-close** bucket captures the common case of a legitimate

@@ -206,7 +206,9 @@ not two.** The middle line answers the intermediary question — *when a
 customer asks about a brand we stock, are we named as a place to buy it?* —
 which is neither a tautology nor cold discovery, and often the most
 actionable of the three. It never merges into the branded headline, and
-folding it into `non-branded` understates that cohort's difficulty.
+folding it into `non-branded` understates that cohort's difficulty. Where
+the middle cohort carries a supplier/rival sub-tag (§9.7), it reports one
+row per class, each from its own filtered call.
 
 **Cross-tool calibration.** When Loop 1 is the first data on this platform
 after a strategy built on another tool's baselines, compare the two metrics
@@ -491,6 +493,19 @@ lost; the failure is invisible until weeks later.
 each with the evidence threshold that triggers execution; (3) strategy-level
 items for the next Strategy iteration; (4) outstanding analyses not run for
 data-maturity reasons; (5) recommended loop sequence.
+
+**A threshold that gates an irreversible write names its instrument, its
+unit and its partial case.** Irreversible means a delete, a paired delete +
+create that purges history (§10 Reframe), or any write the platform cannot
+undo. The threshold states the instrument it reads: answer text, cited
+sources or fan-out queries. It states the unit it counts in: per answer,
+per engine or per market. It states what a partial signal does, such as
+one instrument firing and another not, or one engine and not the rest; by
+default a partial signal holds the write. A threshold that two readings can
+satisfy differently is a question, and an unattended run resolves a
+question by not acting. For example: "fires when, in any one market, two
+engines cite a page about the unrelated meaning of the product name;
+answer text alone does not fire it".
 
 **Mandatory `deferral_type` on every item:** `awaiting_signoff` (executable
 now, blocked only on a user yes/no — surface at the next hand-off per

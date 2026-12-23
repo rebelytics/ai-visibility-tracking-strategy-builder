@@ -5,7 +5,7 @@ license: CC-BY-4.0
 metadata:
   author: Eoghan Henn and contributors
   source: https://github.com/rebelytics/ai-visibility-tracking-strategy-builder
-  version: "1.13.0"
+  version: "1.14.0"
 ---
 
 # AI Visibility Tracking Strategy Builder
@@ -475,9 +475,11 @@ binary loses is the *main* case:
    one.
 3. **No brand named** — the pure discoverability instrument.
 
-Tag on **who is named in the prompt text**. Whether the named brand
-competes or supplies does not change the tag: the same company is often
-both, and only "who is named" has a stable answer. A platform or tool
+Tag on **who is named in the prompt text**. Where one company is often
+both rival and supplier, whether it competes or supplies does not change
+the tag, since only "who is named" has a stable answer. Where the named
+entities fall into disjoint classes, sub-tag the middle cohort by class
+and report each class as its own row (§9.7). A platform or tool
 named as the medium of the question is not "another brand" unless it is
 on the competitor roster (§9.7). Leaving the middle case
 undefined guarantees inconsistent labelling — handed a two-value scheme,
